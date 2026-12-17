@@ -1,0 +1,21 @@
+{
+  "name": "partcycle",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Two-sided marketplace for used phone and computer parts",
+  "scripts": {
+    "install:all": "npm install && npm --prefix server install && npm --prefix client install",
+    "db:setup": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup-db.ps1",
+    "db:ensure": "node scripts/pg.mjs ensure",
+    "db:start": "node scripts/pg.mjs start",
+    "db:stop": "node scripts/pg.mjs stop",
+    "db:status": "node scripts/pg.mjs status",
+    "db:init": "npm --prefix server run db:init",
+    "seed": "npm --prefix server run seed",
+    "dev": "concurrently -n api,web -c blue,green \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "start": "npm --prefix server start"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
