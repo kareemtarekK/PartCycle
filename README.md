@@ -59,20 +59,10 @@ npm run seed
 npm run dev
 ```
 
-Open **http://localhost:5173** (API runs on http://localhost:4000).
+Open **http://localhost:5173** (API runs on http://localhost:8080).
 
-### Database connection (matches pgAdmin server `kareem`)
 
-The app uses the project-local PostgreSQL server with these settings:
 
-| Setting | Value |
-|---|---|
-| Host | `localhost` |
-| Port | `5432` |
-| User | `postgres` |
-| Password | `Kareem55555` |
-| Database | `PartCycle` |
-| App URL (`server/.env`) | `postgres://postgres:Kareem55555@localhost:5432/PartCycle` |
 
 TCP connections require the password (`scram-sha-256` in `.postgres/data/pg_hba.conf`).
 In pgAdmin, register or edit server **kareem** with the values above — it will show the
